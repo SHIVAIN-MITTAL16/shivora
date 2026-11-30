@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050914">
+    <meta name="description" content="SHIVORA — An intelligence that grows with you.">
+    <title>SHIVORA | A New Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+<canvas id="particleCanvas"></canvas>
+
+<div class="interface">
+
+    <aside class="sidebar">
+        <a class="brand" href="#">
+            <div class="brand-symbol">S<span></span></div>
+            <div class="brand-copy">
+                <strong>SHIVORA</strong>
+                <small>INTELLIGENCE SYSTEM</small>
+            </div>
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="user-card">
+            <div class="user-avatar">S</div>
+            <div class="user-details">
+                <strong>Your universe</strong>
+                <span>Personal intelligence</span>
+            </div>
+            <span class="online-indicator"></span>
+        </div>
+
+        <div class="nav-section">
+            <span class="nav-heading">INTELLIGENCE</span>
+
+            <button class="nav-link active" data-view="home">
+                <span class="nav-icon">⌂</span>
+                <span>Command centre</span>
+                <span class="nav-arrow">↗</span>
+            </button>
+
+            <button class="nav-link" data-view="mentor">
+                <span class="nav-icon">✳</span>
+                <span>Learning intelligence</span>
+            </button>
+
+            <button class="nav-link" data-view="goals">
+                <span class="nav-icon">◎</span>
+                <span>Goals & evolution</span>
+            </button>
+
+            <button class="nav-link" data-view="memory">
+                <span class="nav-icon">◇</span>
+                <span>True Mirror</span>
+            </button>
+
+            <button class="nav-link" data-view="horizon">
+                <span class="nav-icon">⌁</span>
+                <span>World Connect</span>
+            </button>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-pulse"></span>
+                <span>CORE SYSTEM READY</span>
+            </div>
+            <div class="sidebar-version">SHIVORA PROTOTYPE · 01.0</div>
+        </div>
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+            <div class="breadcrumb">
+                <span>SHIVORA</span>
+                <span class="breadcrumb-separator">/</span>
+                <span class="current-page">COMMAND CENTRE</span>
+            </div>
+
+            <div class="topbar-right">
+                <div class="system-chip">
+                    <span class="status-pulse"></span>
+                    SYSTEM ONLINE
+                </div>
+                <button class="icon-button" id="settingsButton" aria-label="Settings">⚙</button>
+            </div>
+        </header>
+
+        <section class="hero-section">
+            <div class="hero-copy">
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    YOUR NEXT CHAPTER BEGINS HERE
+                </div>
+
+                <h1>
+                    Intelligence,<br>
+                    <span class="gradient-text">reimagined.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Beyond answers. Beyond assistance.<br>
+                    An intelligence that evolves alongside you.
+                </p>
+
+                <div class="hero-meta">
+                    <span class="meta-symbol">✧</span>
+                    <span>LEARN · DISCOVER · EVOLVE</span>
+                </div>
+            </div>
+
+            <div class="core-stage">
+                <div class="core-label core-label-top">SHIVORA CORE</div>
+
+                <div class="core-orbit orbit-one"></div>
+                <div class="core-orbit orbit-two"></div>
+                <div class="core-orbit orbit-three"></div>
+
+                <div class="core-glow"></div>
+                <div class="core">
+                    <div class="core-inner">
+                        <span class="core-letter">S</span>
+                        <span class="core-spark"></span>
+                    </div>
+                </div>
+
+                <div class="core-label core-label-bottom">
+                    <span class="core-live-dot"></span>
+                    READY TO CONNECT
+                </div>
+            </div>
+        </section>
+
+        <section class="command-section">
+            <div class="section-topline">
+                <div>
+                    <span class="eyebrow">01 / NATURAL INTERACTION</span>
+                    <h2>Speak your intention.</h2>
+                </div>
+                <span class="voice-indicator">VOICE-FIRST EXPERIENCE</span>
+            </div>
+
+            <div class="command-console">
+                <div class="console-top">
+                    <span class="console-dot"></span>
+                    <span class="console-dot"></span>
+                    <span class="console-dot"></span>
+                    <span class="console-title">INTELLIGENCE INPUT TERMINAL</span>
+                </div>
+
+                <textarea
+                        id="commandInput"
+                        rows="2"
+                        placeholder="Tell me what you want to achieve. No complicated prompts. Just be yourself..."
+                        aria-label="Your request to SHIVORA"
+                ></textarea>
+
+                <div class="console-bottom">
+                    <div class="input-hint">
+                        <span class="mic-symbol">◉</span>
+                        <span>Dictate with Wispr Flow or type naturally</span>
+                    </div>
+                    <button id="sendButton" class="execute-button">
+                        <span>INITIATE</span>
+                        <span class="execute-arrow">↗</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="responseArea" class="response-area" aria-live="polite"></div>
+
+            <div class="suggestion-row">
+                <span class="suggestion-label">EXPLORE</span>
+                <button class="suggestion-chip" data-prompt="Help me create a realistic GATE study plan.">Prepare for GATE ↗</button>
+                <button class="suggestion-chip" data-prompt="Explain an advanced computer science concept in simple steps.">Understand a concept ↗</button>
+                <button class="suggestion-chip" data-prompt="Help me set a meaningful goal for this week.">Build a goal ↗</button>
+            </div>
+        </section>
+
+        <section class="intelligence-section">
+            <div class="section-topline">
+                <div>
+                    <span class="eyebrow">02 / YOUR INTELLIGENCE ECOSYSTEM</span>
+                    <h2>More than an assistant.</h2>
+                </div>
+                <span class="section-caption">DESIGNED AROUND YOU</span>
+            </div>
+
+            <div class="module-grid">
+
+                <article class="module-card module-mentor" data-view="mentor">
+                    <div class="module-top">
+                        <span class="module-number">01</span>
+                        <span class="module-icon">✳</span>
+                    </div>
+                    <div class="module-art mentor-art"></div>
+                    <span class="module-category">KNOWLEDGE & LEARNING</span>
+                    <h3>Midnight Mentor</h3>
+                    <p>Transform difficult concepts into understanding. Learn, practise and improve at your own pace.</p>
+                    <span class="module-link">ENTER MODULE <span>↗</span></span>
+                </article>
+
+                <article class="module-card module-mirror" data-view="memory">
+                    <div class="module-top">
+                        <span class="module-number">02</span>
+                        <span class="module-icon">◇</span>
+                    </div>
+                    <div class="module-art mirror-art"></div>
+                    <span class="module-category">PERSONAL CONTEXT</span>
+                    <h3>True Mirror</h3>
+                    <p>A user-controlled record of your goals, preferences and progress. Your intelligence grows with context.</p>
+                    <span class="module-link">EXPLORE MEMORY <span>↗</span></span>
+                </article>
+
+                <article class="module-card module-horizon" data-view="horizon">
+                    <div class="module-top">
+                        <span class="module-number">03</span>
+                        <span class="module-icon">⌁</span>
+                    </div>
+                    <div class="module-art horizon-art"></div>
+                    <span class="module-category">DISCOVERY & OPPORTUNITY</span>
+                    <h3>World Connect</h3>
+                    <p>Discover emerging technologies, opportunities and developments that matter to your ambitions.</p>
+                    <span class="module-link">EXPAND HORIZONS <span>↗</span></span>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="bottom-note">
+            <div class="note-mark">S</div>
+            <div>
+                <strong>The future is not something you wait for.</strong>
+                <p>It is something you learn to shape.</p>
+            </div>
+            <span class="note-signature">SHIVORA</span>
+        </section>
+
+        <footer class="footer">
+            <span>© SHIVORA · AN INTELLIGENCE THAT GROWS WITH YOU</span>
+            <span>BUILT FOR A NEW GENERATION</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

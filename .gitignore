@@ -1,0 +1,42 @@
+﻿# Android / Gradle
+.gradle/
+.kotlin/
+**/build/
+local.properties
+**/local.properties
+.idea/
+.cxx/
+.externalNativeBuild/
+/captures/
+
+# Web dependencies and generated output
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/.vite/
+
+# Generated app packages and local databases
+*.apk
+*.aab
+*.db
+*.sqlite
+*.sqlite3
+
+# Local configuration, credentials and signing material
+.env
+.env.*
+!.env.example
+**/keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+
+# Logs and operating-system/editor files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.iml
+.vscode/
