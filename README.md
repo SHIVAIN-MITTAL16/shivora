@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="web-v2/src/image.png" alt="SHIVORA — MonteCarlo Systems | Scaler × Wispr Flow | Everyday Access" width="100%">
+</p>
+
 # SHIVORA
 ### An intelligence that grows with you.
 
